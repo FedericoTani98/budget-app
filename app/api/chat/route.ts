@@ -91,7 +91,7 @@ export async function POST(req: Request) {
     ${langInstruction}`;
 
     const result = streamText({
-      model: openrouter("dots-studio/dots-3-note-preview:free"),
+      model: openrouter("google/gemma-4-26b-a4b-it:free"),
       system: systemPrompt,
       messages: await convertToModelMessages(messages),
       onError: async ({ error }) => {
