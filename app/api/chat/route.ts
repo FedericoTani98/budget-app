@@ -91,7 +91,7 @@ export async function POST(req: Request) {
     ${langInstruction}`;
 
     const result = streamText({
-      model: openrouter("google/gemma-4-26b-a4b-it:free"),
+      model: openrouter("nvidia/nemotron-3.5-super-vl:free"),
       system: systemPrompt,
       messages: await convertToModelMessages(messages),
       onError: async ({ error }) => {

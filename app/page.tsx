@@ -394,7 +394,7 @@ export default function Home() {
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
   const [showAllTransactions, setShowAllTransactions] = useState(false);
   
-  const currentModelName = "Gemma 4 26B A4B";
+  const currentModelName = "NVIDIA Nemotron 3.5 Super VL";
 
   useEffect(() => {
     setSelectedCategoryId(null);
