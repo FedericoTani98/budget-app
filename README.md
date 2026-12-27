@@ -26,7 +26,7 @@ Una web app personale per tracciare spese, entrate e investimenti, con un assist
 
 La gestione degli incidenti è asincrona: la richiesta dell'utente non deve attendere il triage, la creazione di issue o l'invio delle notifiche.
 
-1. Una route server rileva un errore gestito e chiama `reportIncident` (`lib/incident-agent.ts`). Attualmente, per esempio, la chat e il recupero delle quotazioni segnalano alcuni errori interni.
+1. Una route server rileva un errore gestito e chiama `reportIncident` (`lib/incident-agent.ts`). La chat segnala anche gli errori che emergono durante lo streaming della risposta AI; il recupero delle quotazioni segnala alcuni errori interni.
 2. L'app crea un `eventId` UUID e accoda su Vercel Queues un evento minimo con `eventType`, `module`, messaggio privo di dettagli sensibili e timestamp. Non mette in coda request body, dati dell'utente, stack trace, messaggi grezzi dei provider o credenziali.
 3. Il consumer `app/api/queues/report-incident/route.ts`, attivato dal topic `incident-events` configurato in `vercel.json`, invia l'evento al servizio agentico via `POST /ingest`, con autenticazione Bearer e `Idempotency-Key` uguale all'`eventId`.
 4. Il servizio agentico (repository [budget-app-agents](https://github.com/FedericoTani98/budget-app-agents)) autentica la richiesta, deduplica l'ID e usa Gemini per classificare severità, categoria e riepilogo.

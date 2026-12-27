@@ -94,6 +94,16 @@ export async function POST(req: Request) {
       model: openrouter("dots-studio/dots-3-note-preview:free"),
       system: systemPrompt,
       messages: await convertToModelMessages(messages),
+      onError: async ({ error }) => {
+        const errorType = error instanceof Error ? error.name : "UnknownError";
+        console.error("Errore durante lo streaming della chat: tipo=%s", errorType);
+        await reportIncident(
+          "api_error",
+          "chat-api-stream",
+          "Errore durante lo streaming della risposta AI",
+          error,
+        );
+      },
     });
 
     return result.toUIMessageStreamResponse();
