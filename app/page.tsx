@@ -384,6 +384,15 @@ const getColorHex = (colorStr: string) => {
   return "#64748b";
 };
 
+const renderChatText = (text: string, keyPrefix: string) =>
+  text.split(/(\*\*[\s\S]+?\*\*)/g).map((part, index) => {
+    const key = `${keyPrefix}-${index}`;
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return <strong key={key}>{part.slice(2, -2)}</strong>;
+    }
+    return <span key={key}>{part}</span>;
+  });
+
 export default function Home() {
   const [transactions, setTransactions] = useState<any[]>([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
@@ -1595,7 +1604,9 @@ export default function Home() {
                   {m.parts
                     ?.filter((p: any) => p.type === "text")
                     .map((p: any, idx: number) => (
-                      <span key={`${m.id}-${idx}`}>{p.text}</span>
+                      <span key={`${m.id}-${idx}`}>
+                        {renderChatText(p.text, `${m.id}-${idx}`)}
+                      </span>
                     ))}
                 </div>
               ))}
