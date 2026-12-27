@@ -394,7 +394,7 @@ export default function Home() {
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
   const [showAllTransactions, setShowAllTransactions] = useState(false);
   
-  const currentModelName = "Dots 3 Note";
+  const currentModelName = "Gemma 4 26B A4B";
 
   useEffect(() => {
     setSelectedCategoryId(null);
